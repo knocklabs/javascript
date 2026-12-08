@@ -47,19 +47,10 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@babel/cli": "^7.27.2",
-    "@babel/core": "^7.29.7",
-    "@babel/plugin-proposal-class-properties": "^7.16.7",
-    "@babel/plugin-proposal-object-rest-spread": "^7.16.7",
-    "@babel/plugin-transform-runtime": "^7.29.0",
-    "@babel/preset-env": "^7.29.2",
-    "@babel/preset-typescript": "^7.28.5",
     "@codecov/vite-plugin": "^2.0.1",
     "@types/jsonwebtoken": "^9.0.10",
     "@typescript-eslint/eslint-plugin": "^8.59.4",
     "@typescript-eslint/parser": "^8.59.4",
-    "cross-env": "^7.0.3",
-    "crypto": "^1.0.1",
     "eslint": "^8.56.0",
     "jsonwebtoken": "^9.0.3",
     "prettier": "^3.5.3",
@@ -70,7 +61,6 @@
     "vitest": "^4.1.10"
   },
   "dependencies": {
-    "@babel/runtime": "^7.28.6",
     "@knocklabs/types": "workspace:^",
     "@tanstack/store": "^0.11.2",
     "@types/phoenix": "^1.6.7",
