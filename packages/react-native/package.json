@@ -62,7 +62,6 @@
     "@testing-library/react": "^16.3.2",
     "@types/react": "^19.3.0",
     "@types/react-native-get-random-values": "^1",
-    "@types/react-native-htmlview": "^0.16.6",
     "@typescript-eslint/eslint-plugin": "^8.59.4",
     "@typescript-eslint/parser": "^8.59.4",
     "@vitejs/plugin-react": "^6.0.4",
