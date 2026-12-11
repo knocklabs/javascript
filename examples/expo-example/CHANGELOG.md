@@ -1,5 +1,15 @@
 # @knocklabs/expo-example
 
+## 1.2.4
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+- Updated dependencies [24411fc]
+- Updated dependencies [32c7a03]
+  - @knocklabs/expo@0.10.3
+
 ## 1.2.3
 
 ### Patch Changes

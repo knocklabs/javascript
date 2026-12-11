@@ -1,5 +1,13 @@
 # slack-kit-example
 
+## 0.4.79
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+  - @knocklabs/react@0.15.3
+
 ## 0.4.78
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # nextjs-example
 
+## 1.2.47
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+  - @knocklabs/react@0.15.3
+
 ## 1.2.46
 
 ### Patch Changes
