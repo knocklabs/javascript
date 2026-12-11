@@ -1,5 +1,13 @@
 # slack-connect-example
 
+## 0.3.81
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+  - @knocklabs/react@0.15.3
+
 ## 0.3.80
 
 ### Patch Changes
