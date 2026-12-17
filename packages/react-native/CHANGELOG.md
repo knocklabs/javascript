@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.13.3
+
+### Patch Changes
+
+- ebcaa5c: Resolve `css-select@^5.1.0` to 7.0.0. `react-native-svg@15.16.1` requests that range, and it pulled the copies Vanta reports: `domutils@3.2.2`, `dom-serializer@2.0.0`, and `css-what@6.1.0`. css-select 7.0.0 uses `domutils@4.1.2`, `dom-serializer@3.2.0`, and `css-what@8.1.0`. Resolve `minimatch@^10.2.6` to 11.0.10. `@expo/fingerprint` requests that range, and 10.2.6 is the copy Vanta reports for CVE-2026-140006. The patched minimatch is the same 11.0.10 already used for the `^9` and `^11` ranges.
+- 078cf3e: Resolve `js-yaml@^4` to 4.3.3 and `js-yaml@^3` to 3.15.3. eslint and changesets request those ranges, and 4.3.2 is the copy Vanta reports for GHSA-2xrw-5p2q-h55j. Resolve `glob@^14.0.3` to 14.0.8. `rimraf@6.1.4` requests that range, and 14.0.6 is the copy Vanta reports for GHSA-hp5p-9wvv-f553. The new glob still uses minimatch 11.0.10.
+- 03ee438: Resolve `node-forge@^1.4.0` to 1.4.5. `@expo/cli` and `@expo/code-signing-certificates` request that range, and 1.4.3 is the copy Vanta reports for GHSA-hvfg-x766-5wj9 and related advisories. Resolve `rimraf@^3.0.2` and `rimraf@^6.1.4` to 6.1.5, and `glob@^15.0.3` to 15.0.5. 14.0.8 is the glob copy Vanta reports for GHSA-ph72-6qx5-m2gq, and rimraf 6.1.5 requests the `^15.0.3` range.
+- 24411fc: Remove unused dependencies. `@knocklabs/client` no longer depends on `@babel/runtime` (the Vite build never imports it) and drops its unused Babel, `cross-env`, and `crypto` dev dependencies. `@knocklabs/react-native` and `@knocklabs/expo` drop `@types/react-native-htmlview`, which nothing imports and which pulled `react-native@0.79.2` into the lockfile. Together with resolving `rimraf@^3.0.2` to 6.1.4, this removes `glob@7.2.3` from the lockfile.
+- 972a971: Resolve semver to the CVE-2026-137201 patches: 7.8.6, 6.3.2, and 5.7.3. `sharp@0.35.5` requests `semver@^7.8.5`, and 7.8.5 is the copy Vanta reports. Upgrade Next.js from 15.5.29 to 15.5.31, the December 2026 maintenance security release, in the example apps and the `@knocklabs/react` devDependency. 15.5.31 fixes GHSA-4f2j-f7g9-g3gf, GHSA-rq6j-fh97-5944, GHSA-88fg-wmqf-r2vf, GHSA-8887-pcm3-cj28, GHSA-7v27-pfr2-q832, GHSA-v7pf-f7p7-pj9g, GHSA-v3w4-h9c5-whmh, and GHSA-ccxq-p9j9-rxm5.
+- 32c7a03: Resolve `ws@^7` and `ws@^7.5.10` to 7.5.14. React Native, Metro, and React DevTools request those ranges, and 7.5.10 is the copy Vanta reports for AIKIDO-2026-844803.
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+- Updated dependencies [03ee438]
+- Updated dependencies [24411fc]
+- Updated dependencies [972a971]
+  - @knocklabs/client@0.23.3
+  - @knocklabs/react-core@0.17.3
+
 ## 0.13.2
 
 ### Patch Changes
