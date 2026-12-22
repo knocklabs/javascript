@@ -1,5 +1,15 @@
 # nextjs-app-dir-example
 
+## 0.0.81
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+- Updated dependencies [03ee438]
+- Updated dependencies [972a971]
+  - @knocklabs/react@0.15.3
+
 ## 0.0.80
 
 ### Patch Changes

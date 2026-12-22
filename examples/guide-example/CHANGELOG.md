@@ -1,5 +1,17 @@
 # guide-example
 
+## 0.0.95
+
+### Patch Changes
+
+- Updated dependencies [ebcaa5c]
+- Updated dependencies [078cf3e]
+- Updated dependencies [03ee438]
+- Updated dependencies [24411fc]
+- Updated dependencies [972a971]
+  - @knocklabs/client@0.23.3
+  - @knocklabs/react@0.15.3
+
 ## 0.0.94
 
 ### Patch Changes
