@@ -623,6 +623,22 @@ describe("User Client", () => {
         );
       });
 
+      test("includes the response status on errors", async () => {
+        const { knock, mockApiClient } = getTestSetup();
+        authenticateKnock(knock);
+
+        mockApiClient.makeRequest.mockResolvedValue({
+          statusCode: "error",
+          status: 404,
+          error: new Error("Channel not found"),
+        });
+
+        const client = new UserClient(knock);
+        await expect(
+          client.getChannelData({ channelId: "invalid_channel" }),
+        ).rejects.toMatchObject({ status: 404 });
+      });
+
       test("handles channel data operation errors", async () => {
         const { knock, mockApiClient } = getTestSetup();
         authenticateKnock(knock);

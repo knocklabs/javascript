@@ -1,4 +1,4 @@
-import { ChannelData } from "@knocklabs/client";
+import { ChannelData, UserRequestError } from "@knocklabs/client";
 import { useKnockClient } from "@knocklabs/react-core";
 import React, { createContext, useCallback, useContext } from "react";
 
@@ -42,6 +42,25 @@ export const KnockPushNotificationProvider: React.FC<
     [knockClient],
   );
 
+  const getDevices = useCallback(
+    async (channelId: string): Promise<Device[]> => {
+      try {
+        const result: ChannelData = await knockClient.user.getChannelData({
+          channelId: channelId,
+        });
+        return result.data["devices"] || [];
+      } catch (error) {
+        // Only a 404 means there are no devices yet. Saving after any other
+        // error would remove the user's other devices.
+        if ((error as UserRequestError).status === 404) {
+          return [];
+        }
+        throw error;
+      }
+    },
+    [knockClient],
+  );
+
   // Acts like an upsert. Inserts or updates
   const registerPushTokenToChannel = useCallback(
     async (token: string, channelId: string): Promise<ChannelData | void> => {
@@ -51,32 +70,26 @@ export const KnockPushNotificationProvider: React.FC<
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       };
 
-      return knockClient.user
-        .getChannelData({ channelId: channelId })
-        .then((result: ChannelData) => {
-          const devices: Device[] = result.data["devices"] || [];
+      const devices = await getDevices(channelId);
 
-          const existingDeviceIndex = devices.findIndex(
-            (device) => device.token === token,
-          );
+      const existingDeviceIndex = devices.findIndex(
+        (device) => device.token === token,
+      );
 
-          // add device to devices array
-          if (existingDeviceIndex === -1) {
-            devices.push(newDevice);
-          }
-          // update device case
-          else {
-            devices[existingDeviceIndex] = newDevice;
-          }
-          knockClient.log("[Knock] registerPushTokenToChannel success");
-          return setChannelData(devices, channelId);
-        })
-        .catch((_) => {
-          // no existing devices case
-          return setChannelData([newDevice], channelId);
-        });
+      // add device to devices array
+      if (existingDeviceIndex === -1) {
+        devices.push(newDevice);
+      }
+      // update device case
+      else {
+        devices[existingDeviceIndex] = newDevice;
+      }
+
+      const result = await setChannelData(devices, channelId);
+      knockClient.log("[Knock] registerPushTokenToChannel success");
+      return result;
     },
-    [knockClient, setChannelData],
+    [knockClient, getDevices, setChannelData],
   );
 
   const unregisterPushTokenFromChannel = useCallback(
