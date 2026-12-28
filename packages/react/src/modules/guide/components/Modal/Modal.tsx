@@ -3,7 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import React from "react";
 
 import { cx } from "../../../core/cx";
-import { isValidHttpUrl, maybeNavigateToUrlWithDelay } from "../helpers";
+import { isNavigableUrl, maybeNavigateToUrlWithDelay } from "../helpers";
 import {
   ButtonContent,
   ImageContent,
@@ -232,7 +232,7 @@ const DefaultView: React.FC<{
         {content.image && (
           <a
             href={
-              isValidHttpUrl(content.image.action)
+              isNavigableUrl(content.image.action)
                 ? content.image.action
                 : undefined
             }

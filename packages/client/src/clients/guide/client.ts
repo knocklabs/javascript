@@ -254,6 +254,15 @@ export const checkActivatable = (
   return true;
 };
 
+// The longest a guides fetch waits for an in-flight identify. Identify retries
+// when rate limited or on server errors, and guides shouldn't be held up by it.
+const MAX_IDENTIFY_WAIT_MS = 3_000;
+
+const unauthenticatedStatus = (): QueryStatus => ({
+  status: "error",
+  error: new Error("Not authenticated. Please call `authenticate` first."),
+});
+
 export class KnockGuideClient {
   public store: Store<StoreState>;
 
@@ -359,12 +368,7 @@ export class KnockGuideClient {
     // components auto-fire this and a throw crashes the host app.
     if (!this.knock.isAuthenticated()) {
       this.knock.log("[Guide] User is not authenticated, skipping fetch");
-      return {
-        status: "error",
-        error: new Error(
-          "Not authenticated. Please call `authenticate` first.",
-        ),
-      };
+      return unauthenticatedStatus();
     }
 
     const queryParams = this.buildQueryParams(opts?.filters);
@@ -381,6 +385,22 @@ export class KnockGuideClient {
       ...state,
       queries: { ...state.queries, [queryKey]: { status: "loading" } },
     }));
+
+    // Knock returns no guides for a user it hasn't seen yet, so on a first visit
+    // the user has to be identified before we fetch.
+    if (this.knock.pendingIdentify) {
+      await this.waitForIdentify();
+
+      // Logged out while waiting. Drop the loading status, so that a later
+      // authenticated fetch still runs.
+      if (!this.knock.isAuthenticated()) {
+        this.store.setState((state) => {
+          const { [queryKey]: _, ...queries } = state.queries;
+          return { ...state, queries };
+        });
+        return unauthenticatedStatus();
+      }
+    }
 
     let queryStatus: QueryStatus;
     try {
@@ -423,6 +443,26 @@ export class KnockGuideClient {
     }
 
     return queryStatus;
+  }
+
+  private async waitForIdentify() {
+    this.knock.log("[Guide] Waiting for the user to be identified");
+
+    let timedOut = false;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<void>((resolve) => {
+      timerId = setTimeout(() => {
+        timedOut = true;
+        resolve();
+      }, MAX_IDENTIFY_WAIT_MS);
+    });
+
+    // Loop in case the user changes, and is identified again, while we wait.
+    while (this.knock.pendingIdentify && !timedOut) {
+      await Promise.race([this.knock.pendingIdentify, timeout]);
+    }
+
+    clearTimeout(timerId);
   }
 
   subscribe() {
