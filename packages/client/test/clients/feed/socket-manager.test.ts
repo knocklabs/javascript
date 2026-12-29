@@ -33,7 +33,7 @@ describe("FeedSocketManager", () => {
       state: "closed",
       on: vi.fn(() => 0), // Phoenix channel.on returns a number
       off: vi.fn(() => 0), // Phoenix channel.off returns a number
-      join: vi.fn(),
+      join: vi.fn(() => ({ receive: vi.fn() })),
       leave: vi.fn(),
     } as unknown as Channel;
 
@@ -92,7 +92,10 @@ describe("FeedSocketManager", () => {
 
       socketManager.join(mockFeed);
 
-      expect(mockSocket.channel).toHaveBeenCalledWith(topic, params);
+      const [joinedTopic, getParams] = vi.mocked(mockSocket.channel).mock
+        .calls[0]!;
+      expect(joinedTopic).toBe(topic);
+      expect((getParams as () => object)()).toEqual(params);
       expect(mockChannel.on).toHaveBeenCalledWith(
         SocketEventType.NewMessage,
         expect.any(Function),
@@ -107,20 +110,22 @@ describe("FeedSocketManager", () => {
       expect(mockChannel.join).toHaveBeenCalled();
     });
 
-    test("joins channel if in errored state", () => {
+    test("lets Phoenix retry an errored channel without joining it twice", () => {
+      socketManager.join(mockFeed);
       mockChannel.state = "errored";
 
       socketManager.join(mockFeed);
 
-      expect(mockChannel.join).toHaveBeenCalled();
+      expect(mockChannel.join).toHaveBeenCalledTimes(1);
     });
 
-    test("does not join channel if in other states", () => {
+    test("does not rejoin an already joined channel", () => {
+      socketManager.join(mockFeed);
       mockChannel.state = "joined";
 
       socketManager.join(mockFeed);
 
-      expect(mockChannel.join).not.toHaveBeenCalled();
+      expect(mockChannel.join).toHaveBeenCalledTimes(1);
     });
 
     test("updates params for existing topic with new client", () => {
@@ -148,15 +153,16 @@ describe("FeedSocketManager", () => {
         [mockFeed2.referenceId]: mockFeed2.defaultOptions,
       };
 
-      expect(mockSocket.channel).toHaveBeenLastCalledWith(
-        topic,
-        expectedParams,
-      );
+      const [joinedTopic, getParams] = vi.mocked(mockSocket.channel).mock
+        .calls[1]!;
+      expect(joinedTopic).toBe(topic);
+      expect((getParams as () => object)()).toEqual(expectedParams);
     });
 
     test("reuses existing channel for same params", () => {
       // First join
       socketManager.join(mockFeed);
+      mockChannel.state = "joining";
 
       const callCount = vi.mocked(mockSocket.channel).mock.calls.length;
 
@@ -278,6 +284,7 @@ describe("FeedSocketManager", () => {
       } as unknown as Feed;
 
       socketManager.join(mockFeed2);
+      vi.mocked(mockChannel.leave).mockClear();
 
       // Leave first feed
       socketManager.leave(mockFeed);

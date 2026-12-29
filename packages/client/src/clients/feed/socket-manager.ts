@@ -112,20 +112,8 @@ export class FeedSocketManager {
       this.params[topic] = { ...this.params[topic], [referenceId]: params };
     }
 
-    if (!this.channels[topic] || hasNewOrUpdatedParams) {
-      const newChannel = this.socket.channel(topic, this.params[topic]);
-      for (const eventType of SOCKET_EVENT_TYPES) {
-        newChannel.on(eventType, (payload) => this.setInbox(payload));
-      }
-      // Tracks live channels by channel topic.
-      this.channels[topic] = newChannel;
-    }
-
-    const channel = this.channels[topic];
-
-    // Join the channel if not already joined or joining or leaving.
-    if (["closed", "errored"].includes(channel.state)) {
-      channel.join();
+    if (hasNewOrUpdatedParams || this.channels[topic]?.state === "closed") {
+      this.joinChannel(topic);
     }
 
     // Let the feed client subscribe to the "inbox", so it can be notified
@@ -146,26 +134,56 @@ export class FeedSocketManager {
     const topic = feed.socketChannelTopic;
     const referenceId = feed.referenceId;
 
-    const partitionedParams = { ...this.params };
-    const paramsForTopic = partitionedParams[topic] || {};
-    const paramsForReferenceClient = paramsForTopic[referenceId];
+    if (!this.params[topic]?.[referenceId]) return;
 
-    if (paramsForReferenceClient) {
-      delete paramsForTopic[referenceId];
+    const params = { ...this.params[topic] };
+    delete params[referenceId];
+    this.params[topic] = params;
+    if (Object.keys(params).length === 0) {
+      this.leaveChannel(topic);
+    } else if (!this.channels[topic]) {
+      // A smaller subscription may be valid. Let synchronous teardown finish first.
+      queueMicrotask(() => {
+        if (this.params[topic] === params && !this.channels[topic]) {
+          this.joinChannel(topic);
+        }
+      });
+    }
+  }
+
+  private joinChannel(topic: ChannelTopic) {
+    // Phoenix only replaces joined/joining channels, not errored ones with pending retries.
+    this.leaveChannel(topic);
+    // Phoenix asks for params on each attempt, including automatic rejoins.
+    let sentParams = this.params[topic];
+    const channel = this.socket.channel(topic, () => {
+      sentParams = this.params[topic];
+      return sentParams;
+    });
+    this.channels[topic] = channel;
+    for (const eventType of SOCKET_EVENT_TYPES) {
+      channel.on(eventType, (payload) => this.setInbox(payload));
     }
 
-    const channels = { ...this.channels };
-    const channelForTopic = channels[topic];
-    if (channelForTopic && Object.keys(paramsForTopic).length === 0) {
-      for (const eventType of SOCKET_EVENT_TYPES) {
-        channelForTopic.off(eventType);
-      }
-      channelForTopic.leave();
-      delete channels[topic];
-    }
+    channel.join().receive("error", (error) => {
+      if (error?.code !== "explicit_grants_error") return;
+      if (this.channels[topic] !== channel) return;
 
-    this.params = partitionedParams;
-    this.channels = channels;
+      // Cancel Phoenix's retry. Only try again if a subscriber left mid-join.
+      this.leaveChannel(topic);
+      if (sentParams !== this.params[topic]) this.joinChannel(topic);
+    });
+  }
+
+  private leaveChannel(topic: ChannelTopic) {
+    const channel = this.channels[topic];
+    if (!channel) return;
+
+    delete this.channels[topic];
+    for (const eventType of SOCKET_EVENT_TYPES) {
+      channel.off(eventType);
+    }
+    channel.leave();
   }
 
   private setInbox(payload: WithAttn<SocketEventPayload>) {
