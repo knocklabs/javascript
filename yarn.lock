@@ -3835,16 +3835,16 @@ __metadata:
     "@radix-ui/react-hover-card": "npm:^1.2.1"
     "@tanstack/react-router": "npm:1.168.21"
     "@telegraph/button": "npm:^0.9.3"
-    "@telegraph/combobox": "npm:^0.6.3"
+    "@telegraph/combobox": "npm:^0.6.4"
     "@telegraph/icon": "npm:^0.6.3"
     "@telegraph/layout": "npm:^0.6.5"
-    "@telegraph/segmented-control": "npm:^0.4.4"
-    "@telegraph/select": "npm:^0.2.3"
-    "@telegraph/style-engine": "npm:^0.4.6"
-    "@telegraph/tag": "npm:^0.3.5"
+    "@telegraph/segmented-control": "npm:^0.4.5"
+    "@telegraph/select": "npm:^0.2.4"
+    "@telegraph/style-engine": "npm:^0.4.7"
+    "@telegraph/tag": "npm:^0.3.6"
     "@telegraph/toggle": "npm:^0.3.5"
     "@telegraph/tokens": "npm:^0.2.3"
-    "@telegraph/tooltip": "npm:^0.6.5"
+    "@telegraph/tooltip": "npm:^0.6.6"
     "@telegraph/typography": "npm:^0.5.4"
     "@testing-library/dom": "npm:^10.4.1"
     "@testing-library/react": "npm:^16.3.2"
@@ -6179,9 +6179,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@telegraph/combobox@npm:0.6.3, @telegraph/combobox@npm:^0.6.3":
-  version: 0.6.3
-  resolution: "@telegraph/combobox@npm:0.6.3"
+"@telegraph/combobox@npm:0.6.4, @telegraph/combobox@npm:^0.6.4":
+  version: 0.6.4
+  resolution: "@telegraph/combobox@npm:0.6.4"
   dependencies:
     "@base-ui/react": "npm:^1.6.0"
     "@telegraph/button": "npm:^0.9.3"
@@ -6190,17 +6190,17 @@ __metadata:
     "@telegraph/icon": "npm:^0.6.3"
     "@telegraph/input": "npm:^0.5.3"
     "@telegraph/layout": "npm:^0.6.5"
-    "@telegraph/segmented-control": "npm:^0.4.4"
-    "@telegraph/tag": "npm:^0.3.5"
-    "@telegraph/tooltip": "npm:^0.6.5"
+    "@telegraph/segmented-control": "npm:^0.4.5"
+    "@telegraph/tag": "npm:^0.3.6"
+    "@telegraph/tooltip": "npm:^0.6.6"
     "@telegraph/truncate": "npm:^0.3.3"
     "@telegraph/typography": "npm:^0.5.4"
     lucide-react: "npm:^1.23.0"
-    motion: "npm:^13.5.0"
+    motion: "npm:^14.12.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/aa25f575ac3fadf1036f0429c534b39856c6605206616048baa5b4c91dd2e4cfc954522a2e4f4dd14e89d84b625da7d3ae90c09886d7127338759f00f33feb05
+  checksum: 10c0/6eab3e6b62743a964cf99e4549711b8ef03bfeebe906d913e0f87285bc56ba01c1d31aa3607fa93d7bfd7076d2f8f26d66b53f090500912200a8c0760745bf22
   languageName: node
   linkType: hard
 
@@ -6272,9 +6272,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@telegraph/segmented-control@npm:^0.4.4":
-  version: 0.4.4
-  resolution: "@telegraph/segmented-control@npm:0.4.4"
+"@telegraph/segmented-control@npm:^0.4.5":
+  version: 0.4.5
+  resolution: "@telegraph/segmented-control@npm:0.4.5"
   dependencies:
     "@base-ui/react": "npm:^1.6.0"
     "@telegraph/button": "npm:^0.9.3"
@@ -6283,24 +6283,24 @@ __metadata:
     "@telegraph/layout": "npm:^0.6.5"
     "@telegraph/truncate": "npm:^0.3.3"
     lucide-react: "npm:^1.23.0"
-    motion: "npm:^13.5.0"
+    motion: "npm:^14.12.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/a0e09c9d62ef9c29cbacb1b2d038196febdf8f2f2687f2529f430d1ca974e1eb42869ba931c1dcae7717ab287a1ad716d2002b579f514bfbe013079b16d8ae61
+  checksum: 10c0/bd4fbd082e30eb07a5b3a07c3db324467896cd069d0b32594e8aec1943dc28096db05e1a4feed409ce66ca2f3c125436b1dc378fe40eeba42dc7fe23573e6146
   languageName: node
   linkType: hard
 
-"@telegraph/select@npm:^0.2.3":
-  version: 0.2.3
-  resolution: "@telegraph/select@npm:0.2.3"
+"@telegraph/select@npm:^0.2.4":
+  version: 0.2.4
+  resolution: "@telegraph/select@npm:0.2.4"
   dependencies:
-    "@telegraph/combobox": "npm:0.6.3"
+    "@telegraph/combobox": "npm:0.6.4"
     "@telegraph/helpers": "npm:0.3.3"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/9cd5ec3ac6515a0400837c0b5e3bd2218638ab5fcb543cb9ea4afc246bb51e6f29e84132edd828300ef8df875c63c34968e67166b9b5f5088b0d8c37dbf5d7d2
+  checksum: 10c0/ec30d0c0abc5284100ffd782922acd866a1e4242573d3e75438ebe5c50cc17f5ddfa28ada92072066d48462effe29b0ac654d3836968fa9da6abd572143b0c24
   languageName: node
   linkType: hard
 
@@ -6314,6 +6314,19 @@ __metadata:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
   checksum: 10c0/4f825f248b577b51a6f8d7076deb7856daeda7d671e6cc46794419636bf11dfc10739fb8004031494921e7f9f793f1959c03b46ecb29b38e3e152e445e0d5944
+  languageName: node
+  linkType: hard
+
+"@telegraph/style-engine@npm:^0.4.7":
+  version: 0.4.7
+  resolution: "@telegraph/style-engine@npm:0.4.7"
+  dependencies:
+    "@telegraph/tokens": "npm:^0.2.3"
+    postcss: "npm:^8.5.34"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10c0/254a8fca4693a77f4f9e08d6e7259e4dd7efca770cb5aabd1810954429f50f2f6d3670706475f208684c15a6593251a943db57bf48694217120f09d822a30d2c
   languageName: node
   linkType: hard
 
@@ -6335,6 +6348,27 @@ __metadata:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
   checksum: 10c0/53cfba45134ee6fcde8519ad03c5ae7d49f1077b480244d085ec33124bc8e7c3d3c824b29982b7699cb96adfc8be1aba21db1df7ae77cb5ee037e45adb7b8cff
+  languageName: node
+  linkType: hard
+
+"@telegraph/tag@npm:^0.3.6":
+  version: 0.3.6
+  resolution: "@telegraph/tag@npm:0.3.6"
+  dependencies:
+    "@telegraph/button": "npm:^0.9.3"
+    "@telegraph/compose-refs": "npm:^0.0.10"
+    "@telegraph/helpers": "npm:^0.3.3"
+    "@telegraph/icon": "npm:^0.6.3"
+    "@telegraph/layout": "npm:^0.6.5"
+    "@telegraph/tooltip": "npm:^0.6.6"
+    "@telegraph/typography": "npm:^0.5.4"
+    clsx: "npm:^2.1.1"
+    lucide-react: "npm:^1.23.0"
+    motion: "npm:^14.12.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10c0/c5e8e4b711beab9a3d89d8999fb6d370cb9aff0aa7015cd2f1ed48c6c9e8983ff1b92af826f00792a745cf0bea5f0c465259bf8740c399f7f4a977c27008938b
   languageName: node
   linkType: hard
 
@@ -6392,6 +6426,23 @@ __metadata:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
   checksum: 10c0/6147e9bc7a0ddddf81469aab421ecf237ae64999f28db1d3a2372f24d8526bbe8f4337898792c071a0c1e449abf1671ac6f4146d55208661dfd1a2a6da88b563
+  languageName: node
+  linkType: hard
+
+"@telegraph/tooltip@npm:^0.6.6":
+  version: 0.6.6
+  resolution: "@telegraph/tooltip@npm:0.6.6"
+  dependencies:
+    "@base-ui/react": "npm:^1.6.0"
+    "@telegraph/appearance": "npm:^0.0.17"
+    "@telegraph/helpers": "npm:^0.3.3"
+    "@telegraph/layout": "npm:^0.6.5"
+    "@telegraph/typography": "npm:^0.5.4"
+    motion: "npm:^14.12.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10c0/9a05df8cbfdbbabc19fee40fb5fde124a23e235c4f1ebca61fcfe930e33b40961adc7850b14647038e6b0bfdcfe5ca0a447589bd45561b60dae6176f45455b7d
   languageName: node
   linkType: hard
 
@@ -11625,6 +11676,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"framer-motion@npm:14.14.0":
+  version: 14.14.0
+  resolution: "framer-motion@npm:14.14.0"
+  dependencies:
+    motion-dom: "npm:14.14.0"
+    motion-utils: "npm:14.7.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-dom:
+      optional: true
+    remix:
+      optional: true
+  checksum: 10c0/405c7ac033bcc308a2444f54526cfc100b2a4373db66ec6d0da5b97c799802490c72a4623d1929a52642470ce6b5c451a1f15806d8bb8c9498a2e5b3d88825e3
+  languageName: node
+  linkType: hard
+
 "framer-motion@npm:^13.3.0":
   version: 13.3.0
   resolution: "framer-motion@npm:13.3.0"
@@ -14159,6 +14232,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"motion-dom@npm:14.14.0":
+  version: 14.14.0
+  resolution: "motion-dom@npm:14.14.0"
+  dependencies:
+    motion-utils: "npm:14.7.0"
+  checksum: 10c0/8a320425f280d2b413bc4da3b161da30d192180e5b367c4379e17eccdb6070089c71ab794267f073ff4dbeea31b75dfdbfd45d44d9888865fc0b0d22d3ec13c5
+  languageName: node
+  linkType: hard
+
 "motion-dom@npm:^13.3.0":
   version: 13.3.0
   resolution: "motion-dom@npm:13.3.0"
@@ -14172,6 +14254,13 @@ __metadata:
   version: 13.5.0
   resolution: "motion-utils@npm:13.5.0"
   checksum: 10c0/25182af58dafe8aafd596106529ee3bcf39f1295c2cf1016eded6f8876cfd28c550c368fe2d4167dad0782c5ea106c06c39efaedbbb1be2a7cb325b1a827ed11
+  languageName: node
+  linkType: hard
+
+"motion-utils@npm:14.7.0":
+  version: 14.7.0
+  resolution: "motion-utils@npm:14.7.0"
+  checksum: 10c0/99f4fff3c164998a053ae698f171858735631d4da980d27de67817899a708b2d6ba7246a8fb007b1d883dfd90ee06cfaa1dcfb55abb00511c8e169eb0bd14769
   languageName: node
   linkType: hard
 
@@ -14197,6 +14286,27 @@ __metadata:
     react-dom:
       optional: true
   checksum: 10c0/ad6acdda9013d993ed79a8c38653d008d4b5521657ff055ae7ecedbbb86ea770ad448547b14a47f98f416772ed1e974a9d5913f639bf2d844b4fed324ed56d62
+  languageName: node
+  linkType: hard
+
+"motion@npm:^14.12.0":
+  version: 14.14.0
+  resolution: "motion@npm:14.14.0"
+  dependencies:
+    framer-motion: "npm:14.14.0"
+    tslib: "npm:^2.4.0"
+  peerDependencies:
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-dom:
+      optional: true
+    remix:
+      optional: true
+  checksum: 10c0/1edade40f79b69a1ad187e2023b869a49575c92f25a30cd3781d574e484aea077e0d239cb2243b4b2b72421b13f430f7491ce8d2782a30158b8378308d090322
   languageName: node
   linkType: hard
 
@@ -14390,11 +14500,11 @@ __metadata:
     "@knocklabs/typescript-config": "workspace:^"
     "@next/eslint-plugin-next": "npm:^15.3.1"
     "@telegraph/button": "npm:^0.9.3"
-    "@telegraph/combobox": "npm:^0.6.3"
+    "@telegraph/combobox": "npm:^0.6.4"
     "@telegraph/icon": "npm:^0.6.3"
     "@telegraph/input": "npm:^0.5.3"
     "@telegraph/layout": "npm:^0.6.5"
-    "@telegraph/select": "npm:^0.2.3"
+    "@telegraph/select": "npm:^0.2.4"
     "@telegraph/textarea": "npm:^0.4.2"
     "@telegraph/tokens": "npm:^0.2.3"
     "@telegraph/typography": "npm:^0.5.4"
@@ -14430,11 +14540,11 @@ __metadata:
     "@knocklabs/typescript-config": "workspace:^"
     "@next/eslint-plugin-next": "npm:^15.3.1"
     "@telegraph/button": "npm:^0.9.3"
-    "@telegraph/combobox": "npm:^0.6.3"
+    "@telegraph/combobox": "npm:^0.6.4"
     "@telegraph/icon": "npm:^0.6.3"
     "@telegraph/input": "npm:^0.5.3"
     "@telegraph/layout": "npm:^0.6.5"
-    "@telegraph/select": "npm:^0.2.3"
+    "@telegraph/select": "npm:^0.2.4"
     "@telegraph/textarea": "npm:^0.4.2"
     "@telegraph/tokens": "npm:^0.2.3"
     "@telegraph/typography": "npm:^0.5.4"
@@ -15163,6 +15273,17 @@ __metadata:
     picocolors: "npm:^1.1.1"
     source-map-js: "npm:^1.2.2"
   checksum: 10c0/5fa6cad84e277c2ced965dc7e8e7c0b8d7e5b76a6835591b57a43fde46e671d0c8428d365e9141c080abaae5441d495ed77ffd7472c5bd41d6c2154bd03c01d7
+  languageName: node
+  linkType: hard
+
+"postcss@npm:^8.5.34":
+  version: 8.5.35
+  resolution: "postcss@npm:8.5.35"
+  dependencies:
+    nanoid: "npm:^3.3.20"
+    picocolors: "npm:^1.1.1"
+    source-map-js: "npm:^1.3.0"
+  checksum: 10c0/18ccb23e09799740b784e8ed2d17c0a925f5f200b333da39527b6d97ffeac062eff782215c4421f38cfa7b9d1bc7fbe3e9a7a4f211429e62dd6b3b245d95f70a
   languageName: node
   linkType: hard
 
