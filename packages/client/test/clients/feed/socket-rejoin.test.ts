@@ -96,7 +96,7 @@ describe("feed channel rejoins", () => {
 
   test.each(["before", "after"])(
     "recovers when one subscriber leaves %s a shared denial",
-    async (order) => {
+    (order) => {
       const { manager, joins, reply } = setup();
       const a = feed("a");
       const b = feed("b");
@@ -106,7 +106,6 @@ describe("feed channel rejoins", () => {
       if (order === "before") manager.leave(b);
       reply(denied);
       if (order === "after") manager.leave(b);
-      await Promise.resolve();
       expect(joins).toHaveLength(3);
       expect(joins[2]).toEqual({ client_a: { tenant: "a" } });
       reply(denied);
@@ -115,7 +114,7 @@ describe("feed channel rejoins", () => {
     },
   );
 
-  test("does not restart a denied channel during teardown", async () => {
+  test("stops joining once every denied subscriber has left", () => {
     const { manager, joins, reply } = setup();
     const a = feed("a");
     const b = feed("b");
@@ -124,9 +123,10 @@ describe("feed channel rejoins", () => {
     manager.join(b);
     reply(denied);
     manager.leave(a);
+    // The remaining subscriber gets one attempt without the departed one.
+    expect(joins).toHaveLength(3);
     manager.leave(b);
-    await Promise.resolve();
     vi.advanceTimersByTime(1000);
-    expect(joins).toHaveLength(2);
+    expect(joins).toHaveLength(3);
   });
 });

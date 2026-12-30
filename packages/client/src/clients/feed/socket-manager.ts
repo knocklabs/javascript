@@ -141,37 +141,25 @@ export class FeedSocketManager {
     this.params[topic] = params;
     if (Object.keys(params).length === 0) {
       this.leaveChannel(topic);
-    } else if (!this.channels[topic]) {
-      // A smaller subscription may be valid. Let synchronous teardown finish first.
-      queueMicrotask(() => {
-        if (this.params[topic] === params && !this.channels[topic]) {
-          this.joinChannel(topic);
-        }
-      });
+    } else if (this.channels[topic]?.state !== "joined") {
+      // The departing feed may be why the join was denied, so try without it.
+      this.joinChannel(topic);
     }
   }
 
   private joinChannel(topic: ChannelTopic) {
     // Phoenix only replaces joined/joining channels, not errored ones with pending retries.
     this.leaveChannel(topic);
-    // Phoenix asks for params on each attempt, including automatic rejoins.
-    let sentParams = this.params[topic];
-    const channel = this.socket.channel(topic, () => {
-      sentParams = this.params[topic];
-      return sentParams;
-    });
+    // Phoenix calls this on every attempt, so automatic rejoins send current params.
+    const channel = this.socket.channel(topic, () => this.params[topic]!);
     this.channels[topic] = channel;
     for (const eventType of SOCKET_EVENT_TYPES) {
       channel.on(eventType, (payload) => this.setInbox(payload));
     }
 
     channel.join().receive("error", (error) => {
-      if (error?.code !== "explicit_grants_error") return;
-      if (this.channels[topic] !== channel) return;
-
-      // Cancel Phoenix's retry. Only try again if a subscriber left mid-join.
-      this.leaveChannel(topic);
-      if (sentParams !== this.params[topic]) this.joinChannel(topic);
+      // Retrying with the same credentials and params cannot succeed.
+      if (error?.code === "explicit_grants_error") this.leaveChannel(topic);
     });
   }
 

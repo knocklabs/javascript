@@ -284,6 +284,7 @@ describe("FeedSocketManager", () => {
       } as unknown as Feed;
 
       socketManager.join(mockFeed2);
+      mockChannel.state = "joined";
       vi.mocked(mockChannel.leave).mockClear();
 
       // Leave first feed
