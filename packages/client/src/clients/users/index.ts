@@ -16,7 +16,11 @@ import {
   SetPreferencesProperties,
 } from "../preferences/interfaces";
 
-import { GetChannelDataInput, SetChannelDataInput } from "./interfaces";
+import {
+  GetChannelDataInput,
+  SetChannelDataInput,
+  UserRequestError,
+} from "./interfaces";
 
 const DEFAULT_PREFERENCE_SET_ID = "default";
 
@@ -153,7 +157,11 @@ class UserClient {
 
   private handleResponse<T>(response: ApiResponse) {
     if (response.statusCode === "error") {
-      throw new Error(response.error || response.body);
+      const error: UserRequestError = new Error(
+        response.error || response.body,
+      );
+      error.status = response.status;
+      throw error;
     }
 
     return response.body as T;
