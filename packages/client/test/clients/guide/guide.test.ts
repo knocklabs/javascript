@@ -221,6 +221,85 @@ describe("KnockGuideClient", () => {
     });
   });
 
+  describe("fetch while the user is being identified", () => {
+    const deferred = () => {
+      let resolve: () => void = () => {};
+      const promise = new Promise<void>((r) => {
+        resolve = r;
+      });
+      return { promise, resolve };
+    };
+
+    test("waits for the identify to finish", async () => {
+      const identify = deferred();
+      mockKnock.pendingIdentify = identify.promise;
+
+      const client = new KnockGuideClient(mockKnock, channelId);
+      const fetching = client.fetch();
+
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(mockKnock.user.getGuides).not.toHaveBeenCalled();
+
+      mockKnock.pendingIdentify = undefined;
+      identify.resolve();
+
+      expect(await fetching).toEqual({ status: "ok" });
+      expect(mockKnock.user.getGuides).toHaveBeenCalledTimes(1);
+    });
+
+    test("fetches anyway when the identify takes too long", async () => {
+      mockKnock.pendingIdentify = deferred().promise;
+
+      const client = new KnockGuideClient(mockKnock, channelId);
+      const fetching = client.fetch();
+
+      await vi.advanceTimersByTimeAsync(2_999);
+      expect(mockKnock.user.getGuides).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(1);
+      expect(await fetching).toEqual({ status: "ok" });
+      expect(mockKnock.user.getGuides).toHaveBeenCalledTimes(1);
+    });
+
+    test("waits for the new user when the user changes", async () => {
+      const first = deferred();
+      const second = deferred();
+      mockKnock.pendingIdentify = first.promise;
+
+      const client = new KnockGuideClient(mockKnock, channelId);
+      const fetching = client.fetch();
+
+      mockKnock.pendingIdentify = second.promise;
+      first.resolve();
+      await vi.advanceTimersByTimeAsync(100);
+      expect(mockKnock.user.getGuides).not.toHaveBeenCalled();
+
+      mockKnock.pendingIdentify = undefined;
+      second.resolve();
+      await fetching;
+      expect(mockKnock.user.getGuides).toHaveBeenCalledTimes(1);
+    });
+
+    test("doesn't fetch, and can fetch later, when the user logs out", async () => {
+      const identify = deferred();
+      mockKnock.pendingIdentify = identify.promise;
+
+      const client = new KnockGuideClient(mockKnock, channelId);
+      const fetching = client.fetch();
+
+      mockKnock.pendingIdentify = undefined;
+      vi.mocked(mockKnock.isAuthenticated).mockReturnValue(false);
+      identify.resolve();
+
+      expect((await fetching).status).toBe("error");
+      expect(mockKnock.user.getGuides).not.toHaveBeenCalled();
+
+      vi.mocked(mockKnock.isAuthenticated).mockReturnValue(true);
+      expect(await client.fetch()).toEqual({ status: "ok" });
+      expect(mockKnock.user.getGuides).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe("fetch", () => {
     test("fetches guides with default params", async () => {
       const mockResponse = {
@@ -1467,10 +1546,7 @@ describe("KnockGuideClient", () => {
       mockStore.state = stateWithGuides;
       mockStore.getState.mockReturnValue(stateWithGuides);
 
-      const result = await client.markAsArchived(
-        freshMockGuide,
-        freshMockStep,
-      );
+      const result = await client.markAsArchived(freshMockGuide, freshMockStep);
 
       expect(result).toBeDefined();
       expect(mockKnock.user.markGuideStepAs).not.toHaveBeenCalled();
@@ -2884,14 +2960,20 @@ describe("KnockGuideClient", () => {
       const client = new KnockGuideClient(mockKnock, channelId);
 
       // Without includeThrottled, should return undefined (throttled)
-      const result1 = client["_selectGuide"](stateWithGuides, { type: "banner" });
+      const result1 = client["_selectGuide"](stateWithGuides, {
+        type: "banner",
+      });
       expect(result1).toBeUndefined();
 
       // Reset the group stage for the next test
       client["clearGroupStage"]();
 
       // With includeThrottled: true, should return the banner guide
-      const result2 = client["_selectGuide"](stateWithGuides, { type: "banner" }, { includeThrottled: true });
+      const result2 = client["_selectGuide"](
+        stateWithGuides,
+        { type: "banner" },
+        { includeThrottled: true },
+      );
       expect(result2).toBeDefined();
       expect(result2!.type).toBe("banner");
     });
@@ -3256,7 +3338,7 @@ describe("KnockGuideClient", () => {
 
       const client = new KnockGuideClient(mockKnock, channelId);
       const result = client["_selectGuides"](stateWithGuides, {
-        key: mockGuideTwo.key
+        key: mockGuideTwo.key,
       });
 
       expect(result[0]!.key).toBe(mockGuideTwo.key);
@@ -3280,7 +3362,7 @@ describe("KnockGuideClient", () => {
 
       const client = new KnockGuideClient(mockKnock, channelId);
       const result = client["_selectGuides"](stateWithGuides, {
-        type: "card"
+        type: "card",
       });
 
       expect(result).toHaveLength(1);
@@ -4926,7 +5008,9 @@ describe("KnockGuideClient", () => {
       const client = new KnockGuideClient(mockKnock, channelId);
       client.store.state.debug = undefined;
 
-      vi.spyOn(client, "fetch").mockImplementation(() => Promise.resolve({ status: "ok" }));
+      vi.spyOn(client, "fetch").mockImplementation(() =>
+        Promise.resolve({ status: "ok" }),
+      );
       vi.spyOn(client, "subscribe").mockImplementation(() => {});
 
       client.setDebug({ forcedGuideKey: "test_guide" });

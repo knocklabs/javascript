@@ -38,6 +38,16 @@ class Knock {
   public readonly branch?: string;
   private readonly disconnectOnPageHidden?: boolean;
   private tokenExpirationTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /**
+   * Set while an inline identify is in flight, and settles once it finishes,
+   * whether or not it succeeded. Requests that need the user to exist in Knock
+   * can wait on it first.
+   *
+   * @internal
+   */
+  public pendingIdentify: Promise<void> | undefined;
+
   readonly feeds = new FeedClient(this);
   readonly objects = new ObjectClient(this);
   readonly preferences = new Preferences(this);
@@ -148,6 +158,9 @@ class Knock {
       this.log("Reinitialized real-time connections");
     }
 
+    // Any identify still in flight belongs to the previous `authenticate()` call.
+    this.pendingIdentify = undefined;
+
     // Notify subscribers of the (possibly changed) auth state. Done before the
     // inline identify below so subscribers observe the new credentials
     // regardless of identification strategy.
@@ -168,14 +181,23 @@ class Knock {
     ) {
       this.log(`Identifying user ${userIdOrUserWithProperties.id} inline`);
       const { id, ...properties } = userIdOrUserWithProperties;
-      this.user.identify(properties).catch((err) => {
-        const errorMessage =
-          err instanceof Error ? err.message : "Unknown error";
+      const pendingIdentify = this.user
+        .identify(properties)
+        .catch((err) => {
+          const errorMessage =
+            err instanceof Error ? err.message : "Unknown error";
 
-        this.log(
-          `Error identifying user ${userIdOrUserWithProperties.id} inline:\n${errorMessage}`,
-        );
-      });
+          this.log(
+            `Error identifying user ${userIdOrUserWithProperties.id} inline:\n${errorMessage}`,
+          );
+        })
+        .then(() => {
+          // Leave it alone if a later `authenticate()` replaced it.
+          if (this.pendingIdentify === pendingIdentify) {
+            this.pendingIdentify = undefined;
+          }
+        });
+      this.pendingIdentify = pendingIdentify;
     }
 
     return;
@@ -223,6 +245,7 @@ class Knock {
     // Clear credentials.
     this.userId = undefined;
     this.userToken = undefined;
+    this.pendingIdentify = undefined;
 
     // Drop the API client so a fresh one (with no socket/listener) is lazily
     // constructed only if and when the instance is used again. Feed instances

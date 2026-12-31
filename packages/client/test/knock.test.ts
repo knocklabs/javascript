@@ -201,6 +201,66 @@ describe("Knock Client", () => {
     });
   });
 
+  describe("pendingIdentify", () => {
+    test("is set until the inline identify finishes", async () => {
+      const knock = new Knock("pk_test_12345");
+      vi.spyOn(knock.user, "identify").mockResolvedValue({ id: "user_123" });
+
+      knock.authenticate({ id: "user_123" });
+      expect(knock.pendingIdentify).toBeInstanceOf(Promise);
+
+      await knock.pendingIdentify;
+      expect(knock.pendingIdentify).toBeUndefined();
+    });
+
+    test("settles without throwing when the identify fails", async () => {
+      const knock = new Knock("pk_test_12345");
+      vi.spyOn(knock.user, "identify").mockRejectedValue(new Error("nope"));
+
+      knock.authenticate({ id: "user_123" });
+
+      await expect(knock.pendingIdentify).resolves.toBeUndefined();
+      expect(knock.pendingIdentify).toBeUndefined();
+    });
+
+    test("keeps the latest identify when the user changes", async () => {
+      const knock = new Knock("pk_test_12345");
+      vi.spyOn(knock.user, "identify")
+        .mockResolvedValueOnce({ id: "user_1" })
+        .mockReturnValueOnce(new Promise(() => {}));
+
+      knock.authenticate({ id: "user_1" });
+      const first = knock.pendingIdentify;
+      knock.authenticate({ id: "user_2" });
+      const second = knock.pendingIdentify;
+
+      await first;
+      expect(knock.pendingIdentify).toBe(second);
+    });
+
+    test("is not set when nothing is identified", () => {
+      const knock = new Knock("pk_test_12345");
+
+      knock.authenticate({ id: "user_123" }, undefined, {
+        identificationStrategy: "skip",
+      });
+      expect(knock.pendingIdentify).toBeUndefined();
+
+      knock.authenticate("user_123");
+      expect(knock.pendingIdentify).toBeUndefined();
+    });
+
+    test("is cleared on logout", () => {
+      const knock = new Knock("pk_test_12345");
+      vi.spyOn(knock.user, "identify").mockReturnValue(new Promise(() => {}));
+
+      knock.authenticate({ id: "user_123" });
+      knock.logout();
+
+      expect(knock.pendingIdentify).toBeUndefined();
+    });
+  });
+
   describe("Inline identification strategy", () => {
     test("defaults to inline identification when no strategy is specified", () => {
       const knock = new Knock("pk_test_12345");
